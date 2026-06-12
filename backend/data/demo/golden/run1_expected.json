@@ -1,0 +1,12 @@
+{
+  "description": "Expected outputs after running hero preset with memory+curated+web enabled, seeded wiki present",
+  "expected_memory_hits_min": 1,
+  "expected_wiki_pages_written_min": 2,
+  "expected_contradiction_cross_run": false,
+  "expected_groundedness_min": 0.3,
+  "expected_report_sections": [
+    "Executive Summary",
+    "Competitor",
+    "References"
+  ]
+}
