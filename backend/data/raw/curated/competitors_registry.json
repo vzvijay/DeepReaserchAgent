@@ -1,0 +1,28 @@
+{
+  "competitors": [
+    {
+      "id": "cursor",
+      "canonical": "Cursor",
+      "aliases": ["cursor.com", "anysphere", "cursor ai"],
+      "market": "AI coding tools"
+    },
+    {
+      "id": "github-copilot",
+      "canonical": "GitHub Copilot",
+      "aliases": ["copilot", "gh copilot", "github copilot"],
+      "market": "AI coding tools"
+    },
+    {
+      "id": "windsurf",
+      "canonical": "Windsurf",
+      "aliases": ["codeium", "windsurf editor"],
+      "market": "AI coding tools"
+    },
+    {
+      "id": "replit",
+      "canonical": "Replit",
+      "aliases": ["replit.com", "replit ai"],
+      "market": "AI coding tools"
+    }
+  ]
+}
