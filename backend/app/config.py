@@ -6,7 +6,9 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=str(BASE_DIR / "backend" / ".env"), extra="ignore"
+        env_file=str(BASE_DIR / "backend" / ".env"),
+        extra="ignore",
+        protected_namespaces=(),
     )
 
     openrouter_api_key: str
