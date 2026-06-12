@@ -1,9 +1,13 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from pathlib import Path
 
+BASE_DIR = Path(__file__).resolve().parents[2]
+
 
 class Settings(BaseSettings):
-    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+    model_config = SettingsConfigDict(
+        env_file=str(BASE_DIR / "backend" / ".env"), extra="ignore"
+    )
 
     openrouter_api_key: str
     model_strong: str = "anthropic/claude-3.5-sonnet"
@@ -11,7 +15,7 @@ class Settings(BaseSettings):
     tavily_api_key: str
     max_iterations: int = 2
     run_time_budget_seconds: int = 180
-    data_dir: Path = Path("data")
+    data_dir: Path = BASE_DIR / "backend" / "data"
 
     @property
     def wiki_dir(self) -> Path:
