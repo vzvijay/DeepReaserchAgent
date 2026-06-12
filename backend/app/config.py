@@ -18,28 +18,36 @@ class Settings(BaseSettings):
     data_dir: Path = BASE_DIR / "backend" / "data"
 
     @property
+    def resolved_data_dir(self) -> Path:
+        return (
+            self.data_dir
+            if self.data_dir.is_absolute()
+            else (BASE_DIR / self.data_dir).resolve()
+        )
+
+    @property
     def wiki_dir(self) -> Path:
-        return self.data_dir / "wiki"
+        return self.resolved_data_dir / "wiki"
 
     @property
     def raw_dir(self) -> Path:
-        return self.data_dir / "raw"
+        return self.resolved_data_dir / "raw"
 
     @property
     def reports_dir(self) -> Path:
-        return self.data_dir / "reports"
+        return self.resolved_data_dir / "reports"
 
     @property
     def runs_dir(self) -> Path:
-        return self.data_dir / "runs"
+        return self.resolved_data_dir / "runs"
 
     @property
     def index_path(self) -> Path:
-        return self.data_dir / "index.md"
+        return self.resolved_data_dir / "index.md"
 
     @property
     def log_path(self) -> Path:
-        return self.data_dir / "log.md"
+        return self.resolved_data_dir / "log.md"
 
 
 settings = Settings()
