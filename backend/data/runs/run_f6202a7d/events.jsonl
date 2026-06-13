@@ -1,0 +1,5 @@
+{"event": "planner.completed", "data": {"subquestions": ["What are the key principles of reinforcement learning?", "How does reinforcement learning differ from supervised and unsupervised learning?", "What are some common applications of reinforcement learning across industries?", "What are the recent advancements in reinforcement learning as of 2023?", "Who are the leading companies and researchers in the field of reinforcement learning?"]}}
+{"event": "retriever.memory_hits", "data": {"count": 0, "slugs": []}}
+{"event": "web_scout.skipped", "data": {}}
+{"event": "analysis.completed", "data": {"confidence": 0.85}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_f6202a7d.md", "groundedness": 0.0, "coverage": 0.0, "memory_leverage": 0.0}}

@@ -1,0 +1,9 @@
+{"event": "planner.completed", "data": {"subquestions": ["What is the current market share of Cursor, GitHub Copilot, Windsurf, and Replit?", "What recent product updates or feature launches have been made by each competitor in the last year?", "How have pricing strategies changed for each of the tracked competitors?", "What new entrants or technologies are emerging in the AI coding-tools market?", "What are the strengths and weaknesses of each tracked competitor as of 2023?"]}}
+{"event": "retriever.memory_hits", "data": {"count": 2, "slugs": ["cursor-profile", "ai-coding-tools-market-2026"]}}
+{"event": "web_scout.skipped", "data": {}}
+{"event": "verifier.scored", "data": {"source_id": "src_001", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_002", "trust": 0.81}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_001-updated", "action": "updated"}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_002", "action": "extended"}}
+{"event": "analysis.completed", "data": {"confidence": 0.85}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_e9d9a029.md", "groundedness": 0.26, "coverage": 0.4, "memory_leverage": 0.5}}

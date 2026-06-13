@@ -9,3 +9,6 @@ node_modules/
 .next/
 frontend/node_modules/
 frontend/.next/
+.env.example
+backend/.env
+frontend/.env

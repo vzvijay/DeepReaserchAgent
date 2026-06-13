@@ -1,0 +1,2 @@
+{"event": "planner.completed", "data": {"subquestions": ["What is the definition of reinforcement learning?", "What are the key components of reinforcement learning?", "How is reinforcement learning applied in AI development today?", "What are some examples of successful applications of reinforcement learning?", "What are the advantages and disadvantages of using reinforcement learning in AI?"]}}
+{"event": "run.error", "data": {"message": "'NoneType' object has no attribute 'lower'"}}

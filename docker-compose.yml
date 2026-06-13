@@ -6,8 +6,7 @@ services:
     volumes:
       - ./backend/data:/app/data
     env_file:
-      - path: .env
-        required: false
+      - backend/.env
     environment:
       - DATA_DIR=/app/data
     healthcheck:

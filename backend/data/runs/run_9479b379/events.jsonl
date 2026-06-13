@@ -1,0 +1,5 @@
+{"event": "planner.completed", "data": {"subquestions": ["What is the definition and fundamental concepts of reinforcement learning?", "What are the key applications of reinforcement learning in artificial intelligence?", "How does reinforcement learning compare to other machine learning paradigms?", "What are the latest advancements in reinforcement learning technologies?", "What impact does reinforcement learning have on AI-driven products and services?"]}}
+{"event": "web_scout.skipped", "data": {}}
+{"event": "retriever.memory_hits", "data": {"count": 0, "slugs": []}}
+{"event": "analysis.completed", "data": {"confidence": 0.85}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_9479b379.md", "groundedness": 0.27, "coverage": 0.0, "memory_leverage": 0.0}}

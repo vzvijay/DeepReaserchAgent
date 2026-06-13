@@ -4,7 +4,7 @@ demo: seed
 	docker-compose up --build
 
 seed:
-	cd backend && python ../scripts/seed_wiki.py
+	cd backend && .venv/bin/python ../scripts/seed_wiki.py
 
 test:
 	cd backend && pytest tests/ -v

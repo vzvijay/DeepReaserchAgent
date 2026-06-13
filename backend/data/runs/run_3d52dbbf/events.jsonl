@@ -1,0 +1,25 @@
+{"event": "planner.completed", "data": {"subquestions": ["What are the key concepts and principles of reinforcement learning?", "What are the main applications of reinforcement learning in industry?", "How does reinforcement learning differ from other types of machine learning?", "What are the latest advancements and trends in reinforcement learning research?", "What tools and frameworks are commonly used for implementing reinforcement learning?"]}}
+{"event": "retriever.memory_hits", "data": {"count": 0, "slugs": []}}
+{"event": "web_scout.sources_found", "data": {"count": 17}}
+{"event": "verifier.scored", "data": {"source_id": "src_001", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_002", "trust": 0.315}}
+{"event": "verifier.scored", "data": {"source_id": "src_003", "trust": 0.18}}
+{"event": "verifier.scored", "data": {"source_id": "src_004", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_005", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_006", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_007", "trust": 0.135}}
+{"event": "verifier.scored", "data": {"source_id": "src_008", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_009", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_010", "trust": 0.54}}
+{"event": "verifier.scored", "data": {"source_id": "src_011", "trust": 0.24}}
+{"event": "verifier.scored", "data": {"source_id": "src_012", "trust": 0.18}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_001-updated", "action": "updated"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_002", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_004", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_005", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_006", "action": "created"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_008", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_009", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_010", "action": "created"}}
+{"event": "analysis.completed", "data": {"confidence": 0.65}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_3d52dbbf.md", "groundedness": 1.0, "coverage": 1.0, "memory_leverage": 0.0}}

@@ -1,0 +1,52 @@
+<h2>Deep Researcher + Persistent LLM Wiki</h2>
+<p class="subtitle">Adapting the Karpathy LLM Wiki pattern into our multi-agent research dashboard.</p>
+
+<div class="mockup">
+  <div class="mockup-header">Core architecture</div>
+  <div class="mockup-body">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px">
+      <div style="border:1px solid #ddd;border-radius:12px;padding:14px;background:#f8fafc">
+        <div class="label">Layer 1</div>
+        <h3>Raw Sources</h3>
+        <p>Curated PDFs, markdown clips, reports, API pulls, and Tavily web results. Immutable source of truth.</p>
+      </div>
+      <div style="border:1px solid #ddd;border-radius:12px;padding:14px;background:#f8fafc">
+        <div class="label">Layer 2</div>
+        <h3>Research Wiki</h3>
+        <p>LLM-maintained markdown pages: topic summaries, entity pages, contradictions, source notes, hypotheses, gaps.</p>
+      </div>
+      <div style="border:1px solid #ddd;border-radius:12px;padding:14px;background:#f8fafc">
+        <div class="label">Layer 3</div>
+        <h3>Outputs</h3>
+        <p>Cited report, dashboard cards, timelines, scenario simulations, follow-up research plans.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:18px;border:1px solid #ddd;border-radius:12px;padding:14px">
+      <div class="label">Agent graph</div>
+      <p><strong>Planner</strong> creates research plan and wiki update plan.</p>
+      <p><strong>Gatherer</strong> ingests curated corpus + Tavily results into source notes.</p>
+      <p><strong>Trust & Verification</strong> scores sources, facts, citations, and conflicts.</p>
+      <p><strong>Reasoning Analyst</strong> updates synthesis pages, contradiction pages, gaps, insights, devil's advocate, and scenarios.</p>
+      <p><strong>Report Builder</strong> compiles final report from the wiki, not just raw retrieved chunks.</p>
+      <p><strong>Memory</strong> persists index.md, log.md, source registry, and wiki pages between runs.</p>
+    </div>
+  </div>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="wiki-primary" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>Wiki-first Deep Researcher</h3>
+      <p>The app's core artifact is a persistent markdown research wiki. Reports are generated from the maintained wiki.</p>
+    </div>
+  </div>
+  <div class="option" data-choice="report-primary" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>Report-first Deep Researcher</h3>
+      <p>The app mainly produces a polished report. The wiki exists behind the scenes as memory/cache.</p>
+    </div>
+  </div>
+</div>

@@ -1,7 +1,7 @@
 import json
 import uuid
 
-from fastapi import APIRouter, BackgroundTasks
+from fastapi import APIRouter, BackgroundTasks, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
@@ -14,6 +14,65 @@ router = APIRouter(prefix="/api/research")
 class ResearchRequest(BaseModel):
     question: str
     toggles: dict = {"memory": True, "curated": True, "web": True}
+
+
+def _aggregate_run_events(events: list[dict]) -> dict:
+    memory_hits: list[str] = []
+    wiki_writes: list[dict] = []
+    contradictions: list[dict] = []
+
+    for ev in events:
+        name = ev.get("event", "")
+        data = ev.get("data", {})
+        if name == "retriever.memory_hits":
+            memory_hits = data.get("slugs", memory_hits)
+        elif name == "wiki.page_written":
+            wiki_writes.append(
+                {
+                    "path": data.get("path", ""),
+                    "action": data.get("action", ""),
+                }
+            )
+        elif name == "wiki.contradiction_found":
+            contradictions.append(
+                {
+                    "claim_a": data.get("claim_a"),
+                    "claim_b": data.get("claim_b"),
+                    "cross_run": data.get("cross_run", False),
+                    "resolved": False,
+                    "resolution": None,
+                }
+            )
+        elif name == "analysis.contradiction_resolved":
+            for c in contradictions:
+                if c["claim_a"] == data.get("claim_a"):
+                    c["resolved"] = True
+                    c["resolution"] = data.get("position")
+                    c["confidence"] = data.get("confidence")
+
+    return {
+        "memory_hits": memory_hits,
+        "wiki_writes": wiki_writes,
+        "contradictions": contradictions,
+    }
+
+
+def _strip_frontmatter(text: str) -> str:
+    if text.startswith("---"):
+        end = text.find("\n---\n", 4)
+        if end != -1:
+            return text[end + 5 :]
+    return text
+
+
+def _extract_section(markdown: str, heading: str) -> str | None:
+    marker = f"## {heading}"
+    if marker not in markdown:
+        return None
+    start = markdown.index(marker)
+    rest = markdown[start + len(marker) :].lstrip("\n")
+    next_h = rest.find("\n## ")
+    return rest[:next_h].strip() if next_h != -1 else rest.strip()
 
 
 def _get_graph():
@@ -90,6 +149,8 @@ async def _run_research(run_id: str, question: str, toggles: dict):
                     if key in node_output:
                         final_state[key] = node_output[key]
 
+        events = read_events(runs_dir, run_id)
+        aggregated = _aggregate_run_events(events)
         summary_path = runs_dir / run_id / "summary.json"
         summary_path.write_text(
             json.dumps(
@@ -101,6 +162,7 @@ async def _run_research(run_id: str, question: str, toggles: dict):
                     "groundedness": final_state.get("groundedness"),
                     "coverage_final": final_state.get("coverage_final"),
                     "memory_leverage": final_state.get("memory_leverage"),
+                    **aggregated,
                 }
             )
         )
@@ -125,6 +187,25 @@ async def stream_research(run_id: str):
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
+
+
+@router.get("/{run_id}/report")
+def get_research_report(run_id: str):
+    summary_path = settings.runs_dir / run_id / "summary.json"
+    if not summary_path.exists():
+        raise HTTPException(status_code=404, detail="Run not complete")
+
+    report_file = settings.reports_dir / f"{run_id}.md"
+    if not report_file.exists():
+        raise HTTPException(status_code=404, detail="Report not found")
+
+    raw = report_file.read_text()
+    body = _strip_frontmatter(raw)
+    return {
+        "run_id": run_id,
+        "markdown": body,
+        "what_changed_section": _extract_section(body, "What Changed Since Last Run"),
+    }
 
 
 @router.get("/{run_id}")

@@ -1,5 +1,6 @@
 "use client";
 import { AgentEvent } from "@/lib/sse";
+import AgentFlowLink from "./AgentFlowLink";
 
 const EVENT_LABELS: Record<string, { label: string; color: string }> = {
   "planner.completed": {
@@ -14,10 +15,6 @@ const EVENT_LABELS: Record<string, { label: string; color: string }> = {
     label: "Web Scout — sources found",
     color: "bg-cyan-100 text-cyan-800",
   },
-  "web_scout.skipped": {
-    label: "Web Scout — skipped",
-    color: "bg-gray-100 text-gray-500",
-  },
   "verifier.scored": {
     label: "Verifier — source scored",
     color: "bg-yellow-100 text-yellow-800",
@@ -27,11 +24,11 @@ const EVENT_LABELS: Record<string, { label: string; color: string }> = {
     color: "bg-green-100 text-green-800",
   },
   "wiki.contradiction_found": {
-    label: "⚡ Contradiction detected",
+    label: "Contradiction detected",
     color: "bg-orange-100 text-orange-800",
   },
   "analysis.contradiction_resolved": {
-    label: "✓ Contradiction resolved",
+    label: "Contradiction resolved",
     color: "bg-emerald-100 text-emerald-800",
   },
   "analysis.completed": {
@@ -62,33 +59,51 @@ function summarize(event: AgentEvent): string {
       return `${d.cross_run ? "Cross-run" : "Within-run"}: ${d.claim_a} vs ${d.claim_b}`;
     case "analysis.contradiction_resolved":
       return `${d.position as string} (confidence ${((d.confidence as number) * 100).toFixed(0)}%)`;
-    case "report.completed":
-      return `Groundedness ${((d.groundedness as number) * 100).toFixed(0)}%`;
+    case "run.error":
+      return String(d.message ?? "Unknown error");
     default:
       return "";
   }
 }
 
-export default function AgentTimeline({ events }: { events: AgentEvent[] }) {
-  if (events.length === 0) return null;
+export default function AgentTimeline({
+  events,
+  onViewPipeline,
+}: {
+  events: AgentEvent[];
+  onViewPipeline?: () => void;
+}) {
+  const filtered = events.filter((e) => e.event !== "web_scout.skipped");
+  if (filtered.length === 0) return null;
+
   return (
-    <div className="space-y-1.5">
-      <h3 className="text-sm font-semibold text-gray-700 mb-2">Agent Activity</h3>
-      {events.map((ev, i) => {
-        const meta = EVENT_LABELS[ev.event] ?? {
-          label: ev.event,
-          color: "bg-gray-100 text-gray-600",
-        };
-        return (
-          <div
-            key={i}
-            className={`flex items-start gap-2 px-3 py-2 rounded-lg text-xs ${meta.color}`}
-          >
-            <span className="font-medium shrink-0">{meta.label}</span>
-            <span className="text-xs opacity-75">{summarize(ev)}</span>
-          </div>
-        );
-      })}
-    </div>
+    <details className="group">
+      <summary className="text-sm font-semibold text-gray-500 cursor-pointer list-none flex items-center gap-2">
+        <span className="group-open:rotate-90 transition-transform">▸</span>
+        Agent activity (advanced)
+      </summary>
+      <div className="space-y-1.5 mt-3">
+        {filtered.map((ev, i) => {
+          const meta = EVENT_LABELS[ev.event] ?? {
+            label: ev.event,
+            color: "bg-gray-100 text-gray-600",
+          };
+          return (
+            <div
+              key={i}
+              className={`flex items-start gap-2 px-3 py-2 rounded-lg text-xs ${meta.color}`}
+            >
+              <span className="font-medium shrink-0">{meta.label}</span>
+              <span className="text-xs opacity-75">{summarize(ev)}</span>
+            </div>
+          );
+        })}
+      </div>
+      {onViewPipeline && (
+        <div className="mt-3 pt-3 border-t border-gray-100">
+          <AgentFlowLink onClick={onViewPipeline} />
+        </div>
+      )}
+    </details>
   );
 }

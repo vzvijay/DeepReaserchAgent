@@ -11,6 +11,9 @@ Given a CI question, produce a JSON research plan with:
 - wiki_targets: list of wiki page slugs likely to be relevant (from index if provided)
 - coverage_target: float 0-1 representing how many subquestions must be answered
 
+For wiki_targets: ONLY use slug values copied exactly from the memory index list.
+Do not invent slugs.
+
 Return ONLY valid JSON. No markdown fences."""
 
 USER_TEMPLATE = """Question: {question}
@@ -21,6 +24,19 @@ Existing memory index (use to identify reusable pages):
 Source modes active: {toggles}
 
 Return the research plan as JSON."""
+
+
+def validate_wiki_targets(targets: list[str], wiki_index: WikiIndex) -> list[str]:
+    known = wiki_index.known_slugs()
+    validated: list[str] = []
+    for target in targets:
+        if target in known:
+            validated.append(target)
+            continue
+        matches = wiki_index.search(target, limit=1)
+        if matches:
+            validated.append(matches[0]["slug"])
+    return list(dict.fromkeys(validated))
 
 
 async def planner_node(
@@ -52,6 +68,11 @@ async def planner_node(
             "wiki_targets": [],
             "coverage_target": 0.8,
         }
+
+    if state["toggles"].get("memory"):
+        plan["wiki_targets"] = validate_wiki_targets(
+            plan.get("wiki_targets") or [], wiki_index
+        )
 
     event = {
         "event": "planner.completed",

@@ -1,0 +1,11 @@
+{"event": "planner.completed", "data": {"subquestions": ["What are the latest features released by Cursor in 2023?", "How has GitHub Copilot's pricing structure changed in the last year?", "What new functionalities have been added to Windsurf in 2023?", "What market share insights are available for Replit in the AI coding-tools landscape?", "What are the key differentiators of the AI coding-tools market as of 2026?"]}}
+{"event": "retriever.memory_hits", "data": {"count": 3, "slugs": ["cursor-profile", "cursor-pricing-jan-2026", "ai-coding-tools-market-2026"]}}
+{"event": "web_scout.skipped", "data": {}}
+{"event": "verifier.scored", "data": {"source_id": "src_001", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_002", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_003", "trust": 0.81}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_001", "action": "created"}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_002", "action": "created"}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_003", "action": "created"}}
+{"event": "analysis.completed", "data": {"confidence": 0.82}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_7a2fcac5.md", "groundedness": 0.29, "coverage": 0.6, "memory_leverage": 0.5}}

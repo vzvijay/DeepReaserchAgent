@@ -1,0 +1,25 @@
+{"event": "planner.completed", "data": {"subquestions": ["What are the key definitions of artificial intelligence?", "What are the different types of artificial intelligence?", "What are the current trends in artificial intelligence technology?", "How is artificial intelligence being applied across various industries?", "What are the future predictions for artificial intelligence development?"]}}
+{"event": "retriever.memory_hits", "data": {"count": 7, "slugs": ["ai-coding-tools-market-2026", "cursor-src_003", "market-src_008", "market-src_006", "market-src_002", "market-src_003", "market-src_005"]}}
+{"event": "web_scout.sources_found", "data": {"count": 20}}
+{"event": "verifier.scored", "data": {"source_id": "src_001", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_002", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_003", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_004", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_005", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_006", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_007", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_008", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_009", "trust": 0.565}}
+{"event": "verifier.scored", "data": {"source_id": "src_010", "trust": 0.24}}
+{"event": "verifier.scored", "data": {"source_id": "src_011", "trust": 0.715}}
+{"event": "verifier.scored", "data": {"source_id": "src_012", "trust": 0.5}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_001", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_002", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_003", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_004", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_005", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_006", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_007", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_008", "action": "created"}}
+{"event": "analysis.completed", "data": {"confidence": 0.81}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_e770a195.md", "groundedness": 0.59, "coverage": 1.0, "memory_leverage": 0.47}}

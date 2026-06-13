@@ -1,0 +1,5 @@
+{"event": "planner.completed", "data": {"subquestions": ["What is the definition of reinforcement learning?", "What are the key components of reinforcement learning?", "How does reinforcement learning differ from other types of machine learning?", "In what applications is reinforcement learning commonly used?", "What are the advantages and limitations of reinforcement learning in AI?"]}}
+{"event": "web_scout.skipped", "data": {}}
+{"event": "retriever.memory_hits", "data": {"count": 0, "slugs": []}}
+{"event": "analysis.completed", "data": {"confidence": 0.85}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_bee7e724.md", "groundedness": 0.42, "coverage": 0.0, "memory_leverage": 0.0}}

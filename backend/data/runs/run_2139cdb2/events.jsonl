@@ -1,0 +1,25 @@
+{"event": "planner.completed", "data": {"subquestions": ["What is the definition of reinforcement learning?", "What are the key components of reinforcement learning?", "How does reinforcement learning compare to other machine learning approaches?", "What are some real-world applications of reinforcement learning?", "What are recent advancements or trends in reinforcement learning?"]}}
+{"event": "retriever.memory_hits", "data": {"count": 0, "slugs": []}}
+{"event": "web_scout.sources_found", "data": {"count": 20}}
+{"event": "verifier.scored", "data": {"source_id": "src_001", "trust": 0.81}}
+{"event": "verifier.scored", "data": {"source_id": "src_002", "trust": 0.715}}
+{"event": "verifier.scored", "data": {"source_id": "src_003", "trust": 0.615}}
+{"event": "verifier.scored", "data": {"source_id": "src_004", "trust": 0.315}}
+{"event": "verifier.scored", "data": {"source_id": "src_005", "trust": 0.325}}
+{"event": "verifier.scored", "data": {"source_id": "src_006", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_007", "trust": 0.24}}
+{"event": "verifier.scored", "data": {"source_id": "src_008", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_009", "trust": 0.18}}
+{"event": "verifier.scored", "data": {"source_id": "src_010", "trust": 0.18}}
+{"event": "verifier.scored", "data": {"source_id": "src_011", "trust": 0.5}}
+{"event": "verifier.scored", "data": {"source_id": "src_012", "trust": 0.615}}
+{"event": "wiki.page_written", "data": {"path": "move/cursor-src_001-updated", "action": "updated"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_002", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_003", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_004", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_005", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_006", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_008", "action": "extended"}}
+{"event": "wiki.page_written", "data": {"path": "market/market-src_011", "action": "created"}}
+{"event": "analysis.completed", "data": {"confidence": 0.75}}
+{"event": "report.completed", "data": {"path": "/app/data/reports/run_2139cdb2.md", "groundedness": 0.2, "coverage": 1.0, "memory_leverage": 0.0}}

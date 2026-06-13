@@ -1,0 +1,2 @@
+{"event": "planner.completed", "data": {"subquestions": ["What are the key principles of reinforcement learning?", "What are some common algorithms used in reinforcement learning?", "How does reinforcement learning differ from other machine learning techniques?", "What are the applications of reinforcement learning in AI?", "What are the challenges and limitations of reinforcement learning?"]}}
+{"event": "run.error", "data": {"message": "'NoneType' object has no attribute 'lower'"}}
