@@ -1,2 +1,0 @@
-{"type":"click","text":"B\n    \n      Full Visible Roster\n      Show all 14 agents in the UI and LangGraph flow. Some can be lightweight wrappers, but every role has a visible step and output.","choice":"mvp-full-visible","id":null,"timestamp":1781286691124}
-{"type":"click","text":"C\n    \n      Hybrid Demo\n      Implement 8-9 real nodes and group tightly related verification roles, balancing wow factor with buildability.","choice":"hybrid","id":null,"timestamp":1781286697284}
